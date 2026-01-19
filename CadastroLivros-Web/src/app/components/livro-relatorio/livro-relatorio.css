@@ -1,0 +1,34 @@
+.folha-relatorio {
+  max-width: 900px;
+  min-height: 1100px;
+  border: 1px solid #dee2e6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.autor-container {
+  page-break-inside: avoid; /* Evita que o nome do autor fique em uma página e os livros em outra */
+}
+
+.livro-detalhe {
+  border-color: #0d6efd !important;
+}
+
+h4 {
+  letter-spacing: 1px;
+}
+
+@media print {
+  .d-print-none {
+    display: none !important;
+  }
+  body {
+    background-color: white !important;
+  }
+  .folha-relatorio {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,176 @@
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-dark text-white">
+    <h4 class="mb-0">
+      @if (idEdicao()) {
+        Atualizar Livro
+      } @else {
+        Cadastrar Livro
+      }
+    </h4>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="salvar()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Título</label>
+          <input
+            type="text"
+            class="form-control"
+            [ngModel]="titulo()"
+            (ngModelChange)="titulo.set($event)"
+            name="titulo"
+            required
+          />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Editora</label>
+          <input
+            type="text"
+            class="form-control"
+            [ngModel]="editora()"
+            (ngModelChange)="editora.set($event)"
+            name="editora"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Edição</label>
+          <input
+            type="number"
+            class="form-control"
+            [ngModel]="edicao()"
+            (ngModelChange)="edicao.set($event)"
+            name="edicao"
+            required
+          />
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Ano de Publicação</label>
+          <input
+            type="text"
+            class="form-control"
+            maxlength="4"
+            [ngModel]="anoPublicacao()"
+            (ngModelChange)="anoPublicacao.set($event)"
+            name="anoPublicacao"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Autores (Segure Ctrl para selecionar vários)</label>
+          <select
+            class="form-select"
+            multiple
+            [ngModel]="autoresSelecionados()"
+            (ngModelChange)="autoresSelecionados.set($event)"
+            name="autores"
+          >
+            @for (autor of listaAutores(); track autor.codAu) {
+              <option [value]="autor.codAu">{{ autor.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Assuntos (Segure Ctrl para selecionar vários)</label>
+          <select
+            class="form-select"
+            multiple
+            [ngModel]="assuntosSelecionados()"
+            (ngModelChange)="assuntosSelecionados.set($event)"
+            name="assuntos"
+          >
+            @for (assunto of listaAssuntos(); track assunto.codAs) {
+              <option [value]="assunto.codAs">{{ assunto.descricao }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-12">
+            <h5>Formas de Compra e Preços</h5>
+            <div class="card p-3 bg-light">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                  <label class="form-label">Forma de Compra</label>
+                  <select class="form-select" #selFC>
+                    @for (fc of listaFormasCompras(); track fc.codFc) {
+                      <option [value]="fc.codFc">{{ fc.descricao }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Preço para esta forma</label>
+                  <input type="number" class="form-control" #valFC placeholder="R$ 0,00" />
+                </div>
+                <div class="col-md-3">
+                  <button
+                    type="button"
+                    class="btn btn-dark w-100"
+                    (click)="adicionarForma(selFC.value, +valFC.value); valFC.value = ''"
+                  >
+                    Incluir Preço
+                  </button>
+                </div>
+              </div>
+
+              @if (formasPrecosSelecionados().length > 0) {
+                <table class="table table-sm mt-3 animate-fade-in">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Forma de Compra</th>
+                      <th>Preço Definido</th>
+                      <th class="text-center" style="width: 50px">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of formasPrecosSelecionados(); track $index) {
+                      <tr>
+                        <td class="align-middle">
+                          {{ item.formaCompra?.descricao || 'Carregando...' }}
+                        </td>
+                        <td class="align-middle fw-bold text-success">
+                          {{ item.preco | currency: 'BRL' }}
+                        </td>
+                        <td class="text-center">
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-outline-danger"
+                            (click)="removerForma($index)"
+                            title="Remover preço"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              } @else {
+                <div class="alert alert-warning mt-3 mb-0 py-2">
+                  <small
+                    ><i class="bi bi-exclamação-triangle me-2"></i>Nenhum preço ou forma de compra
+                    foi vinculada.</small
+                  >
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" routerLink="/livros">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-primary">Salvar Livro</button>
+      </div>
+    </form>
+  </div>
+</div>

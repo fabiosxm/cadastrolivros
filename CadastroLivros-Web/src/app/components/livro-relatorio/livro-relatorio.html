@@ -1,0 +1,75 @@
+<div class="container mt-4 mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
+    <div>
+      <h2 class="text-primary mb-0">Relatórios</h2>
+    </div>
+    <button class="btn btn-danger btn-lg shadow" (click)="exportarPdf()" [disabled]="carregando()">
+      <i class="bi bi-file-earmark-pdf"></i> Gerar PDF Oficial
+    </button>
+  </div>
+
+  @if (carregando()) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Processando dados do banco...</p>
+    </div>
+  }
+
+  <div class="folha-relatorio shadow-lg p-5 bg-white mx-auto">
+    <header class="text-center border-bottom pb-3 mb-4">
+      <h3>Relatório de Autores</h3>
+      <p class="small text-muted mb-0">Gerado em {{ today | date: 'dd/MM/yyyy HH:mm' }}</p>
+    </header>
+
+    @for (autor of dadosRelatorio(); track autor.nome) {
+      <section class="autor-container mb-5">
+        <div class="bg-dark text-white p-2 mb-3">
+          <h4 class="mb-0 uppercase">Autor: {{ autor.nome }}</h4>
+        </div>
+
+        @for (livro of autor.livros; track livro.titulo) {
+          <div class="livro-detalhe ms-4 mb-4 border-start border-3 ps-3">
+            <h5 class="text-primary mb-1">{{ livro.titulo }}</h5>
+            <div class="row small text-muted mb-2">
+              <div class="col-md-3"><strong>Ano:</strong> {{ livro.anoPublicacao }}</div>
+              <div class="col-md-9">
+                <strong>Assuntos: </strong>
+                @for (assunto of livro.assuntos; track assunto; let last = $last) {
+                  <span>{{ assunto.descricao }}</span
+                  >{{ !last ? ', ' : '' }}
+                } @empty {
+                  <span class="text-muted">Nenhum assunto</span>
+                }
+              </div>
+            </div>
+
+            <div class="table-responsive w-75">
+              <table class="table table-sm table-bordered mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Forma de Compra</th>
+                    <th class="text-end" style="width: 150px">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (preco of livro.precos; track preco.formaCompra) {
+                    <tr>
+                      <td>{{ preco.formaCompra?.descricao }}</td>
+                      <td class="text-end">{{ preco.preco | currency: 'BRL' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      </section>
+    } @empty {
+      <div class="alert alert-info">Nenhum dado disponível para o relatório.</div>
+    }
+
+    <footer class="mt-5 border-top pt-3 text-center text-muted small">
+      <p>Fim do Relatório</p>
+    </footer>
+  </div>
+</div>

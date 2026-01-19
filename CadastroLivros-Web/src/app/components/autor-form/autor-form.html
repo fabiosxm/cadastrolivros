@@ -1,0 +1,37 @@
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">
+      @if (idEdicao()) {
+        Atualizar Autor
+      } @else {
+        Cadastrar Novo Autor
+      }
+    </h4>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="salvar()">
+      <div class="mb-3">
+        <label for="nomeAutor" class="form-label">Nome do Autor</label>
+        <input
+          type="text"
+          id="nomeAutor"
+          name="nome"
+          class="form-control"
+          placeholder="Digite o nome completo"
+          [ngModel]="nome()"
+          (ngModelChange)="nome.set($event)"
+          required
+        />
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" routerLink="/autores">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-success" [disabled]="!nome()">
+          <i class="bi bi-check-lg me-1"></i> Confirmar Cadastro
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
